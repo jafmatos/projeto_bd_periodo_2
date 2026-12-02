@@ -1,0 +1,40 @@
+# Dependências
+node_modules/
+**/node_modules/
+
+# Builds e artefatos compilados
+dist/
+**/dist/
+build/
+**/build/
+*.tsbuildinfo
+
+# Variáveis de ambiente locais (mantém os .env.example versionados)
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Bancos locais e arquivos temporários
+*.db
+*.db-journal
+*.sqlite
+*.sqlite-journal
+
+# Logs e relatórios de cobertura
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+coverage/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo

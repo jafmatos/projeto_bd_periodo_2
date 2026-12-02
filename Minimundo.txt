@@ -1,0 +1,4 @@
+Este trabalho será realizado de forma individual
+Aluno: José Anselmo Ferreira Matos
+
+O ambiente a ser modelado consiste em um sistema de gestão de finanças pessoais. O objetivo principal do sistema é permitir que os usuários registrem, categorizem e monitorem suas transações financeiras (receitas e despesas) de forma inteligente e personalizada. Para auxiliar no controle financeiro, o sistema permitirá que o usuário crie suas próprias categorias, defina limites de despesa para elas e configure agendamentos de despesas futuras. O sistema deverá emitir alertas baseados nesses agendamentos para evitar atrasos em pagamentos e ajudar o usuário a não exceder o orçamento estipulado.

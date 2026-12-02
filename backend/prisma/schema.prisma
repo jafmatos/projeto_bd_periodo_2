@@ -1,0 +1,89 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum OtpType {
+  CADASTRO
+  RECUPERACAO
+}
+
+enum TipoLancamento {
+  RECEITA
+  DESPESA
+}
+
+enum FrequenciaAgendamento {
+  SEMANAL
+  MENSAL
+}
+
+model Usuario {
+  id             Int           @id @default(autoincrement())
+  nome           String?       @db.VarChar(255)
+  email          String        @unique @db.VarChar(255)
+  senha          String?       @db.VarChar(255)
+  dia_do_salario Int           @default(1)
+  otp_code       String?       @db.VarChar(6)
+  otp_expires_at DateTime?
+  otp_type       OtpType?
+  verificado     Boolean       @default(false)
+
+  categorias     Categoria[]
+  transacoes     Transacao[]
+  agendamentos   Agendamento[]
+
+  @@map("usuario")
+}
+
+model Categoria {
+  id           Int            @id @default(autoincrement())
+  id_usuario   Int
+  nome         String         @db.VarChar(40)
+  tipo         TipoLancamento
+  limite       Decimal?       @db.Decimal(10, 2)
+
+  usuario      Usuario        @relation(fields: [id_usuario], references: [id], onDelete: Cascade)
+  transacoes   Transacao[]
+  agendamentos Agendamento[]
+
+  @@map("categoria")
+}
+
+model Transacao {
+  id           Int            @id @default(autoincrement())
+  id_usuario   Int
+  id_categoria Int?
+  tipo         TipoLancamento
+  descricao    String?        @db.VarChar(60)
+  valor        Decimal        @db.Decimal(10, 2)
+  data_hora    DateTime
+
+  usuario      Usuario        @relation(fields: [id_usuario], references: [id], onDelete: Cascade)
+  categoria    Categoria?     @relation(fields: [id_categoria], references: [id], onDelete: SetNull)
+
+  @@map("transacao")
+}
+
+model Agendamento {
+  id               Int                   @id @default(autoincrement())
+  id_usuario       Int
+  id_categoria     Int?
+  tipo             TipoLancamento
+  descricao        String?               @db.VarChar(60)
+  valor            Decimal               @db.Decimal(10, 2)
+  frequencia       FrequenciaAgendamento
+  dia_do_mes       Int?
+  dia_da_semana    Int?
+  hora             String                @db.VarChar(5)
+  ultima_conclusao DateTime?
+
+  usuario          Usuario               @relation(fields: [id_usuario], references: [id], onDelete: Cascade)
+  categoria        Categoria?            @relation(fields: [id_categoria], references: [id], onDelete: SetNull)
+
+  @@map("agendamento")
+}
