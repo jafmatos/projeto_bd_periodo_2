@@ -2,8 +2,17 @@ import axios from 'axios';
 
 export const TOKEN_STORAGE_KEY = 'gf_auth_token';
 
+function resolverApiBaseUrl(): string {
+  const raw = (import.meta.env.VITE_API_URL as string | undefined)?.trim();
+  if (!raw) return '/api';
+  if (raw.startsWith('/')) return raw.replace(/\/+$/, '') || '/api';
+  const comProtocolo = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+  const semBarraFinal = comProtocolo.replace(/\/+$/, '');
+  return semBarraFinal.endsWith('/api') ? semBarraFinal : `${semBarraFinal}/api`;
+}
+
 export const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || '/api',
+  baseURL: resolverApiBaseUrl(),
   headers: {
     'Content-Type': 'application/json',
   },

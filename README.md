@@ -107,6 +107,17 @@ npm test
 
 ---
 
+## Deploy Gratuito em 1 Clique (Render Blueprint)
+
+O repositório inclui o arquivo [`render.yaml`](./render.yaml) para publicar **PostgreSQL + Backend + Frontend** juntos na mesma plataforma gratuitamente:
+
+1. Crie uma conta em [render.com](https://render.com) conectada ao seu GitHub.
+2. No painel do Render, clique em **New + → Blueprint**.
+3. Selecione este repositório (`projeto_bd_periodo_2`) e clique em **Apply**.
+4. O Render provisionará automaticamente o banco `gf-postgres`, o serviço `gf-backend` (aplicando migrations e seed) e o site `gf-frontend` já integrado à URL da API.
+
+---
+
 ## Estrutura de Pastas
 
 ```text

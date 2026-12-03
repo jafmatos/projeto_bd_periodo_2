@@ -14,12 +14,13 @@ export async function enviarEmailOtp({ to, otp, tipo }: SendOtpEmailParams): Pro
 
   const texto = `Seu código OTP de verificação (${tipo}) é: ${otp}. Este código expira em 15 minutos.`;
 
-  // Sempre registra no console em desenvolvimento para facilitar testes locais do código OTP
-  if (process.env.NODE_ENV !== 'production') {
+  const smtpHost = process.env.SMTP_HOST?.trim();
+
+  // Registra no console em desenvolvimento ou sempre que SMTP não estiver configurado (fallback)
+  if (process.env.NODE_ENV !== 'production' || !smtpHost) {
     console.log(`[OTP - ${tipo}] E-mail: ${to} | Código: ${otp}`);
   }
 
-  const smtpHost = process.env.SMTP_HOST?.trim();
   if (!smtpHost) {
     return;
   }
