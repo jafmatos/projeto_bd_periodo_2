@@ -1,7 +1,7 @@
 databases:
   - name: gf-postgres
     databaseName: gestao_financeira
-    user: postgres
+    user: gf_user
     plan: free
 
 services:
